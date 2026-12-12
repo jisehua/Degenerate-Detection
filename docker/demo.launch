@@ -1,0 +1,17 @@
+<!-- Headless demo: upstream `align` node (degeneracy detection) fed by a synthetic VLP-16. -->
+<launch>
+  <arg name="resolution" default="2.0"/>
+  <arg name="save_path" default="/tmp/degeneracy_factor.txt"/>
+  <arg name="scans_per_env" default="8"/>
+  <arg name="step" default="0.1"/>
+
+  <param name="resolution_value" value="$(arg resolution)"/>
+  <param name="save_path" value="$(arg save_path)"/>
+
+  <node name="degeneracy_detection" pkg="degeneracy_detection" type="align" output="screen"/>
+
+  <node name="synthetic_lidar" pkg="degeneracy_detection" type="synthetic_lidar.py" output="screen" required="true">
+    <param name="scans_per_env" value="$(arg scans_per_env)"/>
+    <param name="step" value="$(arg step)"/>
+  </node>
+</launch>
